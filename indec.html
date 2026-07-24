@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Becas Internacionales</title>
+    <style>
+        /* --- ESTILOS DISCRETOS Y MINIMALISTAS --- */
+        :root {
+        --bg-color: #f5f7fa; 
+            --card-bg: #ffffff;
+            --text-main: #1E3A8A;
+            --text-muted: #000000;
+            --border-color: #8ABAB7;
+            --accent-color: #334e68;
+            --accent-hover: #1C2F66;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--accent-color);
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+    padding: 70px 0;
+    border-bottom: 1px solid var(--border-color);
+    animation: aparecer .8s ease;
+}
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            font-size: 1rem;
+            max-width: 650px;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 12px rgba(0,0,0,.08);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 65px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-main);
+            letter-spacing: -0.3px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+    color: var(--text-main);
+    border-bottom: 2px solid var(--text-main);
+    padding-bottom: 4px;
+}
+
+        /* --- 1. PÁGINA DE INICIO (HERO SOBRIO) --- */
+        .hero {
+    padding: 120px 0 90px 0;
+}
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.25;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+            max-width: 800px;
+            
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 750px;
+            margin-bottom: 35px;
+        }
+
+        /* Botones de acceso directo a interfaces */
+        .nav-buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn-shortcut {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 14px 18px;
+            border-radius: 40px;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+           
+        }
+
+        .btn-shortcut:hover {
+            border-color: var(--accent-color);
+            background-color: #f8fafc;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+            text-decoration: none;
+            background: var(--accent-color);
+            color: white;
+
+            
+        }
+        .btn-shortcut:hover span{
+    color:white;
+}
+
+        .btn-shortcut span {
+            color: var(--text-muted);
+        }
+
+        /* --- TARJETAS GENERALES --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 24px;
+            transition: border-color 0.2s;
+            box-shadow: 0 8px 20px rgba(0,0,0,.08);
+            transition: all .3s ease;
+        }
+
+        .card:hover {
+    border-color: #cbd5e1;
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,.15);
+}
+
+        .card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .card p, .card ul {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .card ul {
+            padding-left: 18px;
+            margin-top: 8px;
+        }
+
+        /* --- 2. INFORMACIÓN SOBRE BECAS --- */
+        .tips-box {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+
+        .tips-box h4 {
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+
+        .tips-box ul {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            padding-left: 18px;
+        }
+
+        /* --- 3. UNIVERSIDADES --- */
+        .uni-link {
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+
+        /* --- 4. EXPERIENCIAS --- */
+        .testimonial-text {
+            font-style: italic;
+            color: #475569;
+        }
+
+        .testimonial-author {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        /* --- 6. FORMULARIO --- */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: var(--card-bg);
+            font-size: 0.9rem;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent-color);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            height: 100px;
+        }
+
+        .btn-submit {
+            background-color: var(--accent-hover);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--accent-hover);
+            transform: scale(1.05);
+        }
+
+        footer {
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: #1f2937;
+            color: white;
+        }
+        footer p{
+    color:white;
+}
+
+        /* Ocultar barra de navegación en pantallas muy pequeñas */
+        @media (max-width:640px){
+    .nav-links{
+        display:none;
+    }
+
+    .hero h1{
+        font-size:1.8rem;
+    }
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.linea{
+    width:120px;
+    height:5px;
+    background:#1E3A8A;
+    border-radius:20px;
+    margin:20px 0 30px;
+}
+}
+
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENÚ SUPERIOR -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">🎓 MundoBeca</div>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#becas">Becas</a></li>
+                    <li><a href="#universidades">Universidades</a></li>
+                    <li><a href="#experiencias">Experiencias</a></li>
+                    <li><a href="#recursos">Recursos</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 1. INICIO CON BOTONES DE NAVEGACIÓN DIRECTA -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <h1>Guía para el acceso a becas universitarias en el extranjero</h1>
+            <div class="linea"></div>
+            <p>Plataforma de orientación diseñada para acompañar a estudiantes en el proceso de búsqueda, selección y postulación a oportunidades de estudio internacionales.</p>
+           
+            <p style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 10px;">Accesos directos a secciones:</p>
+           
+            <!-- BOTONES DE NAVEGACIÓN RÁPIDA -->
+            <div class="nav-buttons-grid">
+                <a href="#becas" class="btn-shortcut">Tipos de Becas <span>&rarr;</span></a>
+                <a href="#universidades" class="btn-shortcut">Universidades <span>&rarr;</span></a>
+                <a href="#experiencias" class="btn-shortcut">Experiencias <span>&rarr;</span></a>
+                <a href="#recursos" class="btn-shortcut">Recursos Útiles <span>&rarr;</span></a>
+                <a href="#contacto" class="btn-shortcut">Asesoría Directa <span>&rarr;</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. INFORMACIÓN SOBRE BECAS -->
+    <section id="becas">
+        <div class="container">
+            <h2 class="section-title">2. Clasificación de Becas</h2>
+            <p class="section-subtitle">Opciones de financiamiento disponibles según el perfil académico o profesional del postulante.</p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Becas Académicas</h3>
+                    <p>Destinadas a estudiantes con rendimiento destacado.</p>
+                    <ul>
+                        <li>Promedio alto (GPA 3.5+).</li>
+                        <li>Cartas de recomendación de profesores.</li>
+                        <li>Pruebas de suficiencia académica.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Becas Deportivas</h3>
+                    <p>Para atletas que compiten a nivel representativo.</p>
+                    <ul>
+                        <li>Registro comprobable de marcas/logros.</li>
+                        <li>Evaluación técnica por entrenadores.</li>
+                        <li>Nivel académico regular exigido.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Becas de Investigación</h3>
+                    <p>Orientadas a estudios de posgrado (Maestría y Doctorado).</p>
+                    <ul>
+                        <li>Propuesta de investigación estructurada.</li>
+                        <li>Experiencia laboral o académica previa.</li>
+                        <li>Entrevistas académicas.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tips-box">
+                <h4>Recomendaciones clave para la postulación:</h4>
+                <ul>
+                    <li>Preparar la documentación con un mínimo de 8 meses de anticipación.</li>
+                    <li>Redactar ensayos breves, directos y enfocados en el impacto de los estudios.</li>
+                    <li>Validar los requisitos oficiales en las convocatorias vigentes.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. INFORMACIÓN SOBRE UNIVERSIDADES -->
+    <section id="universidades">
+        <div class="container">
+            <h2 class="section-title">3. Instituciones Participantes</h2>
+            <p class="section-subtitle">Universidades de referencia con convenios o programas de becas para estudiantes internacionales.</p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Universidad de Heidelberg</h3>
+                    <p><strong>Ubicación:</strong> Alemania</p>
+                    <p>Oferta programas en ciencias de la salud e investigación. Cuenta con opciones de apoyo a través de redes europeas.</p>
+                    <a href="https://www.uni-heidelberg.de/en/study/international-studies?utm_source=chatgpt.com" target="_blank" class="uni-link">Sitio oficial &rarr;</a>
+                </div>
+
+                <div class="card">
+                    <h3>Universidad OCAD</h3>
+                    <p><strong>Ubicación:</strong> Canadá</p>
+                    <p>La Universidad de Arte y Diseño de Ontario, conocida como Universidad OCAD u OCAD U, es una universidad pública de arte ubicada en Toronto, Ontario, Canadáiplinas.</p>
+                    <a href="https://www.ocadu.ca" target="_blank" class="uni-link">Sitio oficial &rarr;</a>
+                </div>
+
+                <div class="card">
+                    <h3>Universidad de Tokio</h3>
+                    <p><strong>Ubicación:</strong> Japón</p>
+                    <p>Destacada en áreas tecnológicas e ingeniería con financiamiento a través de becas gubernamentales e institucionales.</p>
+                    <a href="https://www.u-tokyo.ac.jp" target="_blank" class="uni-link">Sitio oficial &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. EXPERIENCIAS DE BECARIOS -->
+    <section id="experiencias">
+        <div class="container">
+            <h2 class="section-title">4. Testimonios</h2>
+            <p class="section-subtitle">Experiencias de estudiantes que completaron su proceso de postulación con éxito.</p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <p class="testimonial-text">"Estoy muy agradecida por poder realizar mi maestría en una universidad tan prestigiosa. Además de la excelente formación e investigación en física, he disfrutado conocer la cultura alemana y hacer amistades con estudiantes de todo el mundo. Esta experiencia incluso me ha motivado a considerar un doctorado en Alemania."</p>
+                    <p class="testimonial-author">Sonya Dutton — Universidad de Heidelberg (Alemania)</p>
+                </div>
+
+                <div class="card">
+                    <p class="testimonial-text">"Recibir la beca de la Universidad de Tokio me permite dedicarme por completo a mi investigación. Este apoyo representa una gran motivación para continuar mi doctorado y desarrollar proyectos que unan la tecnología con el estudio de la narrativa visual."</p>
+                    <p class="testimonial-author">Feng Siyuan — Universidad de Tokio (Japón)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. RECURSOS ADICIONALES -->
+    <section id="recursos">
+        <div class="container">
+            <h2 class="section-title">5. Recursos Herramientas</h2>
+            <p class="section-subtitle">Enlaces directos a servicios de certificación e información externa.</p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Acreditación de Idioma</h3>
+                    <ul>
+                        <li><a href="https://www.ielts.org" target="_blank">Portal IELTS</a></li>
+                        <li><a href="https://www.ets.org/toefl" target="_blank">Portal TOEFL</a></li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Buscadores de Becas</h3>
+                    <ul>
+                        <li><a href="https://www.scholarshipportal.com" target="_blank">ScholarshipPortal</a></li>
+                        <li><a href="https://www.chevening.org" target="_blank">Programa Chevening</a></li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Agencias Educativas</h3>
+                    <ul>
+                        <li><a href="https://educationusa.state.gov" target="_blank">EducationUSA</a></li>
+                        <li><a href="https://www.campusfrance.org" target="_blank">Campus France</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FORMULARIO DE CONTACTO -->
+    <section id="contacto">
+        <div class="container" style="max-width: 650px;">
+            <h2 class="section-title">6. Contacto y Consultas</h2>
+            <p class="section-subtitle">Envia tus dudas para recibir orientación puntual sobre el proceso.</p>
+
+            <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Consulta enviada correctamente.');">
+                
+                <div class="form-group">
+                    <label for="nombre">Nombre y Apellidos</label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" name="email" required placeholder="correo@ejemplo.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="nivel">Nivel Académico de Interés</label>
+                    <select id="nivel" name="nivel">
+                        <option value="grado">Grado / Licenciatura</option>
+                        <option value="posgrado">Maestría / Posgrado</option>
+                        <option value="doctorado">Doctorado</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensaje">Consulta</label>
+                    <textarea id="mensaje" name="mensaje" placeholder="Escribe aquí tu duda puntual..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Enviar Formulario</button>
+                
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Portal de Orientación Académica e Internacional.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+
+
